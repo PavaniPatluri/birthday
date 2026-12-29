@@ -142,20 +142,24 @@ function App() {
     triggerBurst();
   };
 
+  const goToMessage = () => {
+    setScreen("message");
+    setOpened(true);
+    triggerBurst();
+  };
+
+  const goToFlower = () => {
+    setScreen("flower");
+    triggerBurst();
+  };
+
   useEffect(() => {
     if (screen === "cake" && cakeReady) {
-      const timer = setTimeout(() => {
-        setScreen("message");
-        setOpened(true);
-        triggerBurst();
-      }, 7000);
+      const timer = setTimeout(goToMessage, 7000);
       return () => clearTimeout(timer);
     }
     if (screen === "message") {
-      const timer = setTimeout(() => {
-        setScreen("flower");
-        triggerBurst();
-      }, 20000);
+      const timer = setTimeout(goToFlower, 20000);
       return () => clearTimeout(timer);
     }
   }, [screen, cakeReady]);
@@ -254,6 +258,7 @@ function App() {
             <p className="script-heading">{CONFIG.birthdayLine}</p>
             <CakeScene />
             <p className="wish">{CONFIG.shortWish}</p>
+            <button className="text-button" onClick={goToMessage}>continue →</button>
           </div>
           <div className="photo-strip">
             {CONFIG.photos.map((src, i) => <div className="polaroid" key={src}><img src={src} onError={hideBrokenImage} alt={`Memory ${i + 1}`} /></div>)}
@@ -276,6 +281,7 @@ function App() {
             </div>
             <div className="hanging-hearts">♡　♥</div>
           </article>
+          <button className="text-button back-message" onClick={goToFlower}>continue →</button>
         </section>
       )}
 
@@ -385,6 +391,10 @@ function CakeIntro({ onDone }) {
           </div>
         </div>
       )}
+
+      <div className="intro-actions">
+        <button className="text-button" onClick={onDone}>continue →</button>
+      </div>
     </section>
   );
 }
