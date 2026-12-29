@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
@@ -169,6 +169,7 @@ function App() {
         <section className="cake-screen fade-in">
           <div className="birthday-panel">
             <p className="script-heading">{CONFIG.birthdayLine}</p>
+            <CakeScene />
             <p className="wish">{CONFIG.shortWish}</p>
             <button className="text-button" onClick={() => setScreen("choices")}>← back to gifts</button>
           </div>
@@ -224,6 +225,71 @@ function App() {
 
       <footer className="footer">{screen !== "mail" && <span>made with love ♡</span>}</footer>
     </main>
+  );
+}
+
+function CakeScene() {
+  const [blown, setBlown] = useState(false);
+  const [runId, setRunId] = useState(0);
+
+  useEffect(() => {
+    setBlown(false);
+    const timer = setTimeout(() => setBlown(true), 1850);
+    return () => clearTimeout(timer);
+  }, [runId]);
+
+  return (
+    <div className="cake-scene" onClick={() => setRunId((n) => n + 1)} title="Tap to replay">
+      <div className="cake-stage" key={runId}>
+        <div className="puppy-actor" aria-hidden="true">
+          <svg className="puppy-svg" viewBox="0 0 120 110">
+            {/* Fluffy wagging tail */}
+            <path className="puppy-tail" d="M26 70 Q8 54 18 38 Q24 44 26 56" fill="#d99b66" stroke="#c68b59" strokeWidth="3" strokeLinecap="round" />
+            {/* Furry body + chest ruff */}
+            <path d="M28 74 Q22 58 40 54 Q60 50 74 58 Q84 72 72 86 Q50 92 32 86 Z" fill="#d99b66" />
+            <path d="M44 64 Q48 76 54 68 Q58 78 64 68 Q70 76 72 64 Q58 58 44 64 Z" fill="#fff0db" />
+            {/* Furry paws */}
+            <ellipse cx="42" cy="86" rx="9" ry="6" fill="#f7e1c6" />
+            <ellipse cx="68" cy="86" rx="9" ry="6" fill="#f7e1c6" />
+            {/* Fluffy floppy ears */}
+            <path d="M36 32 Q22 44 26 62 Q32 68 40 56 Z" fill="#9c6644" />
+            <path d="M84 32 Q98 44 94 62 Q88 68 80 56 Z" fill="#9c6644" />
+            {/* Fluffy scalloped head + cheek tufts */}
+            <path d="M36 42 Q32 30 44 26 Q52 16 60 22 Q68 16 76 26 Q88 30 84 42 Q90 52 80 58 Q70 64 60 62 Q50 64 40 58 Q30 52 36 42 Z" fill="#e6ae7b" />
+            {/* Top head fur tuft */}
+            <path d="M53 21 Q58 10 62 19 Q67 12 68 22 Z" fill="#e6ae7b" />
+            {/* Fluffy muzzle */}
+            <ellipse cx="62" cy="51" rx="12" ry="8.5" fill="#fff0db" />
+            {/* Eyes + sparkle */}
+            <circle cx="51" cy="40" r="3.4" fill="#2b1810" />
+            <circle cx="70" cy="40" r="3.4" fill="#2b1810" />
+            <circle cx="52" cy="39" r="1.2" fill="#fff" />
+            <circle cx="71" cy="39" r="1.2" fill="#fff" />
+            {/* Nose + rosy cheeks */}
+            <ellipse cx="62" cy="48" rx="4" ry="2.8" fill="#2b1810" />
+            <circle cx="44" cy="48" r="3.5" fill="#f48fb1" opacity=".65" />
+            <circle cx="78" cy="48" r="3.5" fill="#f48fb1" opacity=".65" />
+          </svg>
+          <span className="blow-wind">💨</span>
+        </div>
+
+        <div className="birthday-cake" aria-label="Animated birthday cake">
+          <div className="candle">
+            {!blown ? <span className="flame" /> : <span className="smoke">☁️</span>}
+          </div>
+          <div className="cake-icing" />
+          <div className="cake-tier top" />
+          <div className="cake-tier bottom" />
+          <div className="cake-plate" />
+        </div>
+      </div>
+
+      {blown && (
+        <div className="cake-pop-banner">
+          <span>🎉</span> Happy Birthday Swaappsss!! <span>🥳</span>
+        </div>
+      )}
+    </div>
   );
 }
 
