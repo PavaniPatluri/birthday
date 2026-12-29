@@ -6,6 +6,7 @@ const ASSETS = [
   "/icon-192.png",
   "/icon-512.png",
   "/birthday-song.mp3",
+  "/puppy.jpg",
   "/real-bouquet.png",
   "/photos/photo1.jpg",
   "/photos/photo2.jpg",

@@ -78,7 +78,11 @@ h1 { font-size: clamp(1.5rem, 4vw, 2.35rem); letter-spacing: 1.2px; font-weight:
 .intro-plate { width: 165px; height: 14px; background: #d9d9d9; border: 3px solid #2b1810; border-radius: 999px; margin-top: -4px; }
 .intro-celebrate { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
 .intro-cheer-title { font-size: clamp(1.3rem, 4vw, 1.85rem); font-weight: 800; color: #6a1119; margin: 0; animation: titlePop .5s cubic-bezier(.34,1.56,.64,1) both; }
-.intro-puppy-dance { width: 140px; height: 135px; animation: puppyDance .42s ease-in-out infinite alternate; }
+.intro-puppy-dance { width: 148px; height: 148px; animation: puppyDance .42s ease-in-out infinite alternate; }
+.puppy-photo-wrap { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: visible; display: grid; place-items: center; }
+.puppy-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #2b1810; box-shadow: 0 10px 22px #18000344; }
+.puppy-photo-wrap.cheering .puppy-photo { border-color: #e65353; box-shadow: 0 12px 26px #e6535355; }
+.puppy-heart { position: absolute; top: -10px; right: -6px; font-size: 24px; animation: starPulse .5s ease-in-out infinite alternate; }
 .intro-actions { display: flex; gap: 14px; margin-top: 8px; }
 .cake-intro .text-button { color: #6a1119; font-weight: 700; }
 .cake-intro.blackout .text-button { color: #f4d9d3; }
