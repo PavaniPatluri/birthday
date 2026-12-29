@@ -276,10 +276,43 @@ function App() {
 
 function VideoPuppy({ cheering = false, className = "" }) {
   return (
-    <div className={`puppy-photo-wrap ${cheering ? "cheering" : ""} ${className}`}>
-      <img src="/puppy.jpg" alt="Cute birthday puppy" className="puppy-photo" />
-      {cheering && <span className="puppy-heart" aria-hidden="true">💖</span>}
-    </div>
+    <svg className={`puppy-svg ${className}`} viewBox="0 0 120 115" aria-hidden="true">
+      {/* Stubby legs */}
+      <ellipse cx="47" cy="96" rx="8" ry="10" fill="#c69363" stroke="#2b1810" strokeWidth="3" />
+      <ellipse cx="73" cy="96" rx="8" ry="10" fill="#c69363" stroke="#2b1810" strokeWidth="3" />
+      {/* Chubby body */}
+      <ellipse cx="60" cy="79" rx="22" ry="18" fill="#c69363" stroke="#2b1810" strokeWidth="3" />
+      {/* Stubby arms */}
+      <ellipse cx="36" cy="76" rx="8" ry="6" transform="rotate(-20 36 76)" fill="#c69363" stroke="#2b1810" strokeWidth="3" />
+      <ellipse cx="84" cy="76" rx="8" ry="6" transform="rotate(20 84 76)" fill="#c69363" stroke="#2b1810" strokeWidth="3" />
+      {/* Floppy round ears */}
+      <ellipse cx="29" cy="48" rx="13" ry="16" transform="rotate(14 29 48)" fill="#c69363" stroke="#2b1810" strokeWidth="3" />
+      <ellipse cx="91" cy="48" rx="13" ry="16" transform="rotate(-14 91 48)" fill="#c69363" stroke="#2b1810" strokeWidth="3" />
+      {/* Round puffy head */}
+      <ellipse cx="60" cy="44" rx="29" ry="25" fill="#c69363" stroke="#2b1810" strokeWidth="3" />
+      {/* Signature forehead curl */}
+      <path d="M53 28 C53 22, 60 22, 60 27 C60 31, 55 31, 56 27 C57 23, 66 23, 66 29" fill="none" stroke="#2b1810" strokeWidth="2.4" strokeLinecap="round" />
+      {/* Eyes & mouth */}
+      {cheering ? (
+        <>
+          <path d="M44 41 L50 45 L44 49" fill="none" stroke="#2b1810" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M76 41 L70 45 L76 49" fill="none" stroke="#2b1810" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M56 50 Q60 61 64 50 Z" fill="#e65353" stroke="#2b1810" strokeWidth="2.2" strokeLinejoin="round" />
+        </>
+      ) : (
+        <>
+          <ellipse cx="48" cy="45" rx="3.4" ry="4.6" fill="#2b1810" />
+          <ellipse cx="72" cy="45" rx="3.4" ry="4.6" fill="#2b1810" />
+          <circle cx="47" cy="43.5" r="1.2" fill="#fff" />
+          <circle cx="71" cy="43.5" r="1.2" fill="#fff" />
+          <path d="M55 50 Q57.5 53 60 50 Q62.5 53 65 50" fill="none" stroke="#2b1810" strokeWidth="2.4" strokeLinecap="round" />
+        </>
+      )}
+      {/* Red bow tie */}
+      <path d="M60 67 L48 61 L48 73 Z" fill="#e65353" stroke="#2b1810" strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M60 67 L72 61 L72 73 Z" fill="#e65353" stroke="#2b1810" strokeWidth="2.4" strokeLinejoin="round" />
+      <circle cx="60" cy="67" r="3.6" fill="#e65353" stroke="#2b1810" strokeWidth="2.4" />
+    </svg>
   );
 }
 
