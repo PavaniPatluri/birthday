@@ -24,33 +24,77 @@ const PARTY_PROPS = [
   { icon: "🎊", className: "prop-bc" }
 ];
 
-const RIBBON_PATHS = [
-  "M18 0 C32 18, 4 36, 20 54 C34 70, 6 88, 22 108 C34 122, 12 136, 16 146",
-  "M22 0 C6 18, 38 32, 14 50 C-4 66, 36 80, 12 96 C0 108, 28 122, 16 136",
-  "M16 0 C34 14, 2 30, 24 44 C40 54, 4 68, 22 82 C36 94, 8 108, 18 120"
+const CONFETTI_COLORS = ["#ffd166", "#ff4d8d", "#38bdf8", "#a855f7", "#fb923c", "#4ade80", "#f43f5e"];
+
+// Tapered 3D-curled ribbon shapes: light front face + darker shaded twist undersides
+const STREAMER_SHAPES = [
+  {
+    viewBox: "0 0 64 140",
+    width: 34,
+    height: 76,
+    front:
+      "M26 4 C46 12, 54 28, 36 42 C24 51, 14 58, 28 70 C44 84, 48 98, 30 112 C18 122, 16 130, 12 138 C20 128, 28 118, 38 108 C54 94, 48 78, 32 65 C20 55, 30 48, 42 38 C58 24, 48 8, 26 4 Z",
+    shade:
+      "M36 42 C26 48, 18 54, 24 62 C29 56, 36 50, 42 44 Z M30 112 C24 118, 18 126, 12 138 C20 128, 28 120, 34 114 Z"
+  },
+  {
+    viewBox: "0 0 70 130",
+    width: 36,
+    height: 68,
+    front:
+      "M44 4 C22 14, 14 28, 32 42 C48 54, 52 66, 34 78 C18 88, 18 102, 34 114 C42 120, 48 124, 54 128 C44 120, 34 112, 26 102 C18 92, 28 84, 42 74 C58 62, 52 46, 36 36 C22 26, 28 14, 44 4 Z",
+    shade:
+      "M32 42 C42 48, 48 54, 44 62 C38 56, 30 50, 26 44 Z M34 114 C42 120, 48 124, 54 128 C46 122, 40 118, 34 112 Z"
+  },
+  {
+    viewBox: "0 0 120 56",
+    width: 58,
+    height: 28,
+    front:
+      "M4 28 C14 10, 30 10, 42 26 C52 38, 66 38, 76 24 C86 10, 100 12, 116 26 C102 18, 90 18, 80 30 C68 46, 50 46, 38 30 C28 18, 16 18, 4 28 Z",
+    shade:
+      "M38 30 C48 42, 62 44, 72 34 C64 38, 52 38, 42 26 Z"
+  }
 ];
 
-const HANGING_RIBBONS = [
-  { left: "6%", color: "#ffd166", path: RIBBON_PATHS[0], delay: "0s", height: 135 },
-  { left: "19%", color: "#38bdf8", path: RIBBON_PATHS[1], delay: ".4s", height: 155 },
-  { left: "34%", color: "#ff4d8d", path: RIBBON_PATHS[2], delay: ".8s", height: 120 },
-  { left: "64%", color: "#a855f7", path: RIBBON_PATHS[1], delay: ".3s", height: 150 },
-  { left: "79%", color: "#fb923c", path: RIBBON_PATHS[0], delay: ".9s", height: 125 },
-  { left: "91%", color: "#f43f5e", path: RIBBON_PATHS[2], delay: ".5s", height: 145 }
+const STREAMER_PALETTE = [
+  { main: "#06b6d4", shade: "#0e7490" },
+  { main: "#fbbf24", shade: "#d97706" },
+  { main: "#f43f8e", shade: "#be185d" },
+  { main: "#fb923c", shade: "#c2410c" },
+  { main: "#a855f7", shade: "#7e22ce" }
 ];
 
-const CONFETTI_PIECES = Array.from({ length: 44 }, (_, i) => ({
-  id: i,
-  isRibbon: i % 3 === 0,
-  path: RIBBON_PATHS[i % RIBBON_PATHS.length],
-  left: `${(i * 2.3 + (i % 5) * 1.6) % 96 + 2}%`,
-  delay: `${(i % 6) * 0.05}s`,
-  duration: `${1.4 + (i % 4) * 0.25}s`,
-  width: `${8 + (i % 3) * 3}px`,
-  height: `${14 + (i % 3) * 4}px`,
-  color: ["#ffd166", "#ff4d8d", "#38bdf8", "#a855f7", "#fb923c", "#4ade80"][i % 6],
-  rotate: `${(i * 41) % 360}deg`
-}));
+const CONFETTI_PIECES = Array.from({ length: 68 }, (_, i) => {
+  const isRibbon = i % 6 === 0;
+  const isDot = !isRibbon && i % 4 === 0;
+  const duration = isRibbon
+    ? 6.4 + ((i * 5) % 6) * 0.65
+    : 4.8 + ((i * 7) % 10) * 0.42;
+  const delay = -(((i * 1.37) % duration));
+  const palette = STREAMER_PALETTE[i % STREAMER_PALETTE.length];
+  const shape = STREAMER_SHAPES[i % STREAMER_SHAPES.length];
+
+  return {
+    id: i,
+    isRibbon,
+    isDot,
+    shape,
+    palette,
+    left: `${(i * 1.49 + (i % 7) * 2.1) % 96 + 2}%`,
+    delay: `${delay.toFixed(2)}s`,
+    duration: `${duration.toFixed(2)}s`,
+    width: isDot ? `${6 + (i % 2) * 2}px` : `${5 + (i % 4) * 1.5}px`,
+    height: isDot ? `${6 + (i % 2) * 2}px` : `${7 + ((i + 2) % 4) * 2}px`,
+    color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+    drift: `${((i % 2 === 0 ? 1 : -1) * (20 + (i % 5) * 10))}px`,
+    spin: isRibbon
+      ? `${((i % 2 === 0 ? 1 : -1) * (28 + (i % 3) * 14))}deg`
+      : `${((i % 2 === 0 ? 1 : -1) * (240 + (i % 4) * 90))}deg`,
+    tilt: `${(i * 37) % 360}deg`,
+    opacity: isRibbon ? 0.92 : 0.7 + (i % 3) * 0.1
+  };
+});
 
 function App() {
   const [screen, setScreen] = useState("mail");
@@ -91,12 +135,30 @@ function App() {
 
   const triggerBurst = () => setBurstKey((k) => k + 1);
 
-  const choose = (gift) => {
-    setScreen(gift);
-    setOpened(false);
-    if (gift === "cake") setCakeReady(false);
+  const startSurprise = () => {
+    setScreen("cake");
+    setCakeReady(false);
+    setOpened(true);
     triggerBurst();
   };
+
+  useEffect(() => {
+    if (screen === "cake" && cakeReady) {
+      const timer = setTimeout(() => {
+        setScreen("message");
+        setOpened(true);
+        triggerBurst();
+      }, 7000);
+      return () => clearTimeout(timer);
+    }
+    if (screen === "message") {
+      const timer = setTimeout(() => {
+        setScreen("flower");
+        triggerBurst();
+      }, 20000);
+      return () => clearTimeout(timer);
+    }
+  }, [screen, cakeReady]);
 
   return (
     <main className="app-shell">
@@ -116,20 +178,27 @@ function App() {
             p.isRibbon ? (
               <svg
                 key={p.id}
-                className="confetti-piece curly-ribbon"
-                viewBox="0 0 40 150"
+                className="confetti-piece falling-streamer"
+                viewBox={p.shape.viewBox}
                 style={{
                   left: p.left,
+                  width: `${p.shape.width}px`,
+                  height: `${p.shape.height}px`,
                   animationDelay: p.delay,
-                  animationDuration: p.duration
+                  animationDuration: p.duration,
+                  "--drift": p.drift,
+                  "--spin": p.spin,
+                  "--tilt": p.tilt,
+                  "--alpha": p.opacity
                 }}
               >
-                <path d={p.path} fill="none" stroke={p.color} strokeWidth="5.5" strokeLinecap="round" />
+                <path d={p.shape.front} fill={p.palette.main} />
+                <path d={p.shape.shade} fill={p.palette.shade} opacity="0.85" />
               </svg>
             ) : (
               <span
                 key={p.id}
-                className="confetti-piece"
+                className={`confetti-piece ${p.isDot ? "confetti-dot" : ""}`}
                 style={{
                   left: p.left,
                   width: p.width,
@@ -137,35 +206,24 @@ function App() {
                   animationDelay: p.delay,
                   animationDuration: p.duration,
                   backgroundColor: p.color,
-                  transform: `rotate(${p.rotate})`
+                  "--drift": p.drift,
+                  "--spin": p.spin,
+                  "--tilt": p.tilt,
+                  "--alpha": p.opacity
                 }}
               />
             )
           )}
         </div>
       )}
-      {(screen === "mail" || screen === "choices") && (
-        <>
-          <div className="hanging-ribbons" aria-hidden="true">
-            {HANGING_RIBBONS.map((r, idx) => (
-              <svg
-                key={idx}
-                className="hanging-ribbon"
-                viewBox="0 0 40 150"
-                style={{ left: r.left, height: `${r.height}px`, animationDelay: r.delay }}
-              >
-                <path d={r.path} fill="none" stroke={r.color} strokeWidth="5" strokeLinecap="round" />
-              </svg>
-            ))}
-          </div>
-          <div className="party-props" aria-hidden="true">
-            {PARTY_PROPS.map((prop) => (
-              <span key={prop.className} className={`party-prop ${prop.className}`}>
-                {prop.icon}
-              </span>
-            ))}
-          </div>
-        </>
+      {screen === "mail" && (
+        <div className="party-props" aria-hidden="true">
+          {PARTY_PROPS.map((prop) => (
+            <span key={prop.className} className={`party-prop ${prop.className}`}>
+              {prop.icon}
+            </span>
+          ))}
+        </div>
       )}
 
       {screen === "mail" && (
@@ -174,10 +232,7 @@ function App() {
           <h1>{CONFIG.introTitle}</h1>
           <button
             className={`envelope ${opened ? "open" : ""}`}
-            onClick={() => {
-              setScreen("choices");
-              triggerBurst();
-            }}
+            onClick={startSurprise}
             aria-label="Open your birthday mail"
           >
             <span className="envelope-back" />
@@ -189,26 +244,8 @@ function App() {
         </section>
       )}
 
-      {screen === "choices" && (
-        <section className="choice-screen fade-in">
-          <p className="party-kicker">🎉 CELEBRATE &amp; PICK YOUR SURPRISE 🧸🥂</p>
-          <h1>CHOOSE YOUR GIFT</h1>
-          <div className="gift-grid">
-            <button className="gift" onClick={() => choose("cake")}>
-              <span className="gift-art cake">🎂</span><span>CAKE</span>
-            </button>
-            <button className="gift" onClick={() => choose("message")}>
-              <span className="gift-art envelope-icon">💌</span><span>MESSAGE</span>
-            </button>
-            <button className="gift" onClick={() => choose("flower")}>
-              <span className="gift-art flower-icon">💐</span><span>FLOWER</span>
-            </button>
-          </div>
-        </section>
-      )}
-
       {screen === "cake" && !cakeReady && (
-        <CakeIntro onDone={() => setCakeReady(true)} onBack={() => setScreen("choices")} />
+        <CakeIntro onDone={() => setCakeReady(true)} />
       )}
 
       {screen === "cake" && cakeReady && (
@@ -217,7 +254,6 @@ function App() {
             <p className="script-heading">{CONFIG.birthdayLine}</p>
             <CakeScene />
             <p className="wish">{CONFIG.shortWish}</p>
-            <button className="text-button" onClick={() => setScreen("choices")}>← back to gifts</button>
           </div>
           <div className="photo-strip">
             {CONFIG.photos.map((src, i) => <div className="polaroid" key={src}><img src={src} onError={hideBrokenImage} alt={`Memory ${i + 1}`} /></div>)}
@@ -228,28 +264,18 @@ function App() {
 
       {screen === "message" && (
         <section className="message-screen fade-in">
-          {!opened ? (
-            <>
-              <button className="big-envelope" onClick={() => setOpened(true)} aria-label="Open letter">
-                <span className="big-flap" /><span className="big-seal">♥</span>
-              </button>
-              <p className="tap-hint">tap to open your letter</p>
-            </>
-          ) : (
-            <article className="letter-card">
-              <div className="letter-seal">♥</div>
-              <div className="letter-photos">
-                {CONFIG.photos.map((src, i) => <img src={src} onError={hideBrokenImage} alt={`Memory ${i + 1}`} key={src} />)}
-              </div>
-              <div className="letter-copy">
-                <p className="script-heading">{CONFIG.birthdayLine}</p>
-                <p>{CONFIG.letter}</p>
-                <p className="signature">With all my love ♡</p>
-              </div>
-              <div className="hanging-hearts">♡　♥</div>
-            </article>
-          )}
-          <button className="text-button back-message" onClick={() => setScreen("choices")}>← back to gifts</button>
+          <article className="letter-card">
+            <div className="letter-seal">♥</div>
+            <div className="letter-photos">
+              {CONFIG.photos.map((src, i) => <img src={src} onError={hideBrokenImage} alt={`Memory ${i + 1}`} key={src} />)}
+            </div>
+            <div className="letter-copy">
+              <p className="script-heading">{CONFIG.birthdayLine}</p>
+              <p>{CONFIG.letter}</p>
+              <p className="signature">With all my love ♡</p>
+            </div>
+            <div className="hanging-hearts">♡　♥</div>
+          </article>
         </section>
       )}
 
@@ -265,7 +291,7 @@ function App() {
             />
           </div>
           <p className="flower-pop-quote">Flowers for someone who's already prettier than the entire garden. 🙈</p>
-          <button className="text-button" onClick={() => setScreen("choices")}>← back to gifts</button>
+          <button className="text-button" onClick={startSurprise}>↻ replay</button>
         </section>
       )}
 
@@ -316,7 +342,7 @@ function VideoPuppy({ cheering = false, className = "" }) {
   );
 }
 
-function CakeIntro({ onDone, onBack }) {
+function CakeIntro({ onDone }) {
   const [step, setStep] = useState(3); // 3, 2, 1, 0 (blow/blackout), -1 (dance)
 
   useEffect(() => {
@@ -359,11 +385,6 @@ function CakeIntro({ onDone, onBack }) {
           </div>
         </div>
       )}
-
-      <div className="intro-actions">
-        <button className="text-button" onClick={onBack}>← back to gifts</button>
-        <button className="text-button" onClick={onDone}>open cake page →</button>
-      </div>
     </section>
   );
 }
